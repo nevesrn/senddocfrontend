@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Se quiser adicionar estilos globais: */
+body {
+  @apply bg-gray-50 text-gray-900;
+  font-family: 'Inter', sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.cookie-banner__content {
+  width: min(100%, 980px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid #d1d5db;
+  border-radius: 16px;
+  background: rgba(17, 24, 39, 0.96);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.28);
+  pointer-events: auto;
+}
+
+.cookie-banner__text {
+  margin: 0;
+  color: #f9fafb;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cookie-banner__button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.cookie-banner__button:hover {
+  transform: translateY(-1px);
+}
+
+.cookie-banner__button--ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f9fafb;
+}
+
+.cookie-banner__button--ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.cookie-banner__button--primary {
+  background: #22c55e;
+  color: #052e16;
+}
+
+.cookie-banner__button--primary:hover {
+  background: #4ade80;
+}
+
+@media (max-width: 768px) {
+  .cookie-banner__content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cookie-banner__actions {
+    width: 100%;
+  }
+
+  .cookie-banner__button {
+    flex: 1;
+  }
+}
